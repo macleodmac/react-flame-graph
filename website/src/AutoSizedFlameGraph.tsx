@@ -55,6 +55,7 @@ export default function AutoSizedFlameGraph({
   const tooltipRef = useSmartTooltip({
     mouseX: tooltipState === null ? 0 : tooltipState.mouseX,
     mouseY: tooltipState === null ? 0 : tooltipState.mouseY,
+    containerElement: containerRef.current,
   });
 
   return (
@@ -65,6 +66,7 @@ export default function AutoSizedFlameGraph({
         padding: '20px',
         boxSizing: 'border-box',
         borderRadius: '0.5rem',
+        position: 'relative',
       }}
       ref={containerRef}
     >

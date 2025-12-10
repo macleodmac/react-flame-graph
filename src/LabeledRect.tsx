@@ -63,12 +63,7 @@ const LabeledRect = ({
   const fontSize = Math.max(8, baseFontSize * scaleFactor); // Minimum 8px for readability
 
   return (
-    <g
-      transform={`translate(${rectX},${rectY})`}
-      onMouseEnter={onMouseEnter}
-      onMouseLeave={onMouseLeave}
-      onMouseMove={onMouseMove}
-    >
+    <g transform={`translate(${rectX},${rectY})`}>
       {disableDefaultTooltips ? null : (
         <title>{tooltip != null ? tooltip : label}</title>
       )}
@@ -78,6 +73,9 @@ const LabeledRect = ({
         height={rectHeight}
         fill={backgroundColor}
         onClick={onClick}
+        onMouseEnter={onMouseEnter}
+        onMouseLeave={onMouseLeave}
+        onMouseMove={onMouseMove}
         style={{
           opacity: isDimmed ? 0.5 : 1,
           cursor: 'pointer',
