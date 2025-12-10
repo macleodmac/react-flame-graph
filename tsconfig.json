@@ -10,12 +10,12 @@
     "resolveJsonModule": true,
     "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,
+    "composite": true,
 
     // Emit (Vite handles compilation, but we need declarations)
     "declaration": true,
     "declarationMap": true,
     "sourceMap": true,
-    "noEmit": true,
     "isolatedModules": true,
 
     // Type Checking

@@ -5,7 +5,10 @@ import useSmartTooltip from './useSmartTooltip';
 
 import styles from './AutoSizedFlameGraph.module.css';
 
-function getMousePos(relativeContainer, mouseEvent: MouseEvent) {
+function getMousePos(
+  relativeContainer: HTMLElement | null,
+  mouseEvent: MouseEvent
+) {
   if (relativeContainer !== null) {
     const rect = relativeContainer.getBoundingClientRect();
     const mouseX = mouseEvent.clientX - rect.left;
@@ -26,7 +29,7 @@ export default function AutoSizedFlameGraph({
   const [tooltipState, setTooltipState] = useState(null);
 
   const onMouseOver = enableTooltips
-    ? (event, data) => {
+    ? (event: MouseEvent, data: any) => {
         setTooltipState({
           text: data.name,
           ...getMousePos(containerRef.current, event),
@@ -35,7 +38,7 @@ export default function AutoSizedFlameGraph({
     : undefined;
 
   const onMouseMove = enableTooltips
-    ? (event, data) => {
+    ? (event: MouseEvent, data: any) => {
         setTooltipState({
           text: data.name,
           ...getMousePos(containerRef.current, event),
@@ -44,7 +47,7 @@ export default function AutoSizedFlameGraph({
     : undefined;
 
   const onMouseOut = enableTooltips
-    ? (event, data) => {
+    ? () => {
         setTooltipState(null);
       }
     : undefined;

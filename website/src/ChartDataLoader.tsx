@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import AutoSizedFlameGraph from './AutoSizedFlameGraph';
-
 import styles from './ChartDataLoader.module.css';
 
 type Props = {

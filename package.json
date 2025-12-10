@@ -40,7 +40,7 @@
     "prettier": "prettier --write '**/*.{js,json,css}'",
     "flow": "flow check --max-warnings=0 src && flow check website",
     "linc": "lint-staged",
-    "lint": "eslint '**/*.js'",
+    "lint": "eslint '**/*.{js,ts,tsx}'",
     "test": "cross-env CI=1 react-scripts test --env=jsdom",
     "test:watch": "react-scripts test --env=jsdom",
     "typecheck": "tsc --noEmit",
@@ -54,11 +54,11 @@
     "website:dev": "concurrently \"pnpm run start\" \"cd website && pnpm dev\" --names \"rollup,vite\" --prefix-colors \"blue,green\""
   },
   "lint-staged": {
-    "{website,src}/**/*.{js,json,css}": [
+    "{website,src}/**/*.{js,ts,tsx,json,css}": [
       "prettier --write",
       "git add"
     ],
-    "**/*.js": "eslint --max-warnings 0"
+    "**/*.{js,ts,tsx}": "eslint --max-warnings 0"
   },
   "dependencies": {
     "flow-bin": "^0.118.0",
@@ -73,12 +73,9 @@
     "@types/react": "^18.2.0",
     "@types/react-dom": "^18.2.0",
     "@types/react-window": "^1.8.8",
-    "babel-core": "^6.26.0",
-    "babel-eslint": "^8.2.1",
-    "babel-plugin-external-helpers": "^6.22.0",
-    "babel-preset-env": "^1.6.0",
-    "babel-preset-react": "^6.24.1",
-    "babel-preset-stage-0": "^6.24.1",
+    "@typescript-eslint/eslint-plugin": "^5.62.0",
+    "@typescript-eslint/parser": "^5.62.0",
+    "@vitejs/plugin-react": "^4.2.0",
     "concurrently": "^9.2.1",
     "cross-env": "^5.1.4",
     "del-cli": "^1.1.0",
@@ -94,6 +91,7 @@
     "eslint-plugin-prettier": "^2.6.0",
     "eslint-plugin-promise": "^3.7.0",
     "eslint-plugin-react": "^7.7.0",
+    "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-standard": "^3.0.1",
     "gh-pages": "^1.1.0",
     "lint-staged": "^7.0.5",
@@ -102,7 +100,6 @@
     "react-dom": "^18.2.0",
     "react-scripts": "^5.0.1",
     "react-test-renderer": "^18.2.0",
-    "@vitejs/plugin-react": "^4.2.0",
     "typescript": "^5.3.0",
     "vite": "^5.0.0",
     "vite-plugin-dts": "^3.6.0"

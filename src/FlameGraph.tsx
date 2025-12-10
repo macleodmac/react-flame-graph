@@ -5,11 +5,39 @@ import React, {
   MouseEvent,
   useCallback,
   useImperativeHandle,
+  useMemo,
   useState,
 } from 'react';
 import { FixedSizeList as List } from 'react-window';
 import ItemRenderer from './ItemRenderer';
 import { rowHeight } from './constants';
+
+// Custom SVG element factory that creates a scrollable SVG with proper width
+const createScrollableSVG = (viewportWidth: number, contentWidth: number) => {
+  return React.forwardRef<SVGSVGElement, React.SVGProps<SVGSVGElement>>(
+    (props, ref) => {
+      // Preserve react-window's style but ensure width allows scrolling
+      const svgWidth = Math.max(viewportWidth, contentWidth);
+      // Extract width from style if present, but use our calculated width
+      const { width: styleWidth, ...restStyle } = props.style || {};
+      return (
+        <svg
+          {...props}
+          ref={ref}
+          width={svgWidth}
+          style={{
+            ...restStyle,
+            width: svgWidth,
+            overflowX: 'auto',
+            overflowY: 'hidden',
+            display: 'block',
+            minWidth: svgWidth,
+          }}
+        />
+      );
+    }
+  );
+};
 
 type Props = {
   data: ChartData;
@@ -28,26 +56,25 @@ export type FlameGraphHandle = {
 
 // Shared context between the App and individual List item renderers.
 // Memoize this wrapper object to avoid breaking React.memo's comparison.
-const getItemData = 
-  (
-    data: ChartData,
-    disableDefaultTooltips: boolean,
-    focusedNode: ChartNode,
-    focusNode: (uid: any) => void,
-    handleMouseEnter: (event: MouseEvent, node: RawData) => void,
-    handleMouseLeave: (event: MouseEvent, node: RawData) => void,
-    handleMouseMove: (event: MouseEvent, node: RawData) => void,
-    width: number
-  ): ItemData => ({
-    data,
-    disableDefaultTooltips,
-    focusedNode,
-    focusNode,
-    handleMouseEnter,
-    handleMouseLeave,
-    handleMouseMove,
-    scale: (value) => (value / focusedNode.width) * width,
-  });
+const getItemData = (
+  data: ChartData,
+  disableDefaultTooltips: boolean,
+  focusedNode: ChartNode,
+  focusNode: (uid: any) => void,
+  handleMouseEnter: (event: MouseEvent, node: RawData) => void,
+  handleMouseLeave: (event: MouseEvent, node: RawData) => void,
+  handleMouseMove: (event: MouseEvent, node: RawData) => void,
+  width: number
+): ItemData => ({
+  data,
+  disableDefaultTooltips,
+  focusedNode,
+  focusNode,
+  handleMouseEnter,
+  handleMouseLeave,
+  handleMouseMove,
+  scale: (value) => (value / focusedNode.width) * width,
+});
 
 const FlameGraph = forwardRef<FlameGraphHandle, Props>(function FlameGraph(
   {
@@ -63,9 +90,7 @@ const FlameGraph = forwardRef<FlameGraphHandle, Props>(function FlameGraph(
   ref
 ) {
   // Select the root node by default.
-  const [focusedNode, setFocusedNode] = useState(
-    () => data.nodes[data.root]
-  );
+  const [focusedNode, setFocusedNode] = useState(() => data.nodes[data.root]);
 
   const focusNode = useCallback(
     (uid: any) => {
@@ -126,10 +151,19 @@ const FlameGraph = forwardRef<FlameGraphHandle, Props>(function FlameGraph(
     width
   );
 
+  // Calculate content width: viewport width plus margins (default marginX is 4px, doubled for both sides)
+  // Add extra padding to ensure scrolling works
+  const marginX = 4; // Default marginX from LabeledRect
+  const contentWidth = width + marginX * 2;
+  const ScrollableSVG = useMemo(
+    () => createScrollableSVG(width, contentWidth),
+    [width, contentWidth]
+  );
+
   return (
     <List
       height={height}
-      innerElementType="svg"
+      innerElementType={ScrollableSVG}
       itemCount={data.height}
       itemData={itemData}
       itemSize={rowHeight}
