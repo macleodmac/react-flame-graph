@@ -45,10 +45,10 @@
     "test:watch": "react-scripts test --env=jsdom",
     "build": "del dist && rollup -c",
     "start": "rollup -c -w",
-    "prepare": "yarn run build",
-    "website:build": "cd website && yarn build",
-    "website:deploy": "cd website && yarn deploy",
-    "website:run": "cd website && yarn start"
+    "prepare": "pnpm run build",
+    "website:build": "cd website && pnpm build",
+    "website:deploy": "cd website && pnpm deploy",
+    "website:run": "cd website && pnpm dev"
   },
   "lint-staged": {
     "{website,src}/**/*.{js,json,css}": [
@@ -63,8 +63,8 @@
     "react-window": "^1"
   },
   "peerDependencies": {
-    "react": "^15.0.0 || ^16.0.0",
-    "react-dom": "^15.0.0 || ^16.0.0"
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0"
   },
   "devDependencies": {
     "babel-core": "^6.26.0",
@@ -91,10 +91,10 @@
     "gh-pages": "^1.1.0",
     "lint-staged": "^7.0.5",
     "prettier": "^1.19.1",
-    "react": "^16.12.0",
-    "react-dom": "^16.12.0",
-    "react-scripts": "^1.1.1",
-    "react-test-renderer": "^16.4.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-scripts": "^5.0.1",
+    "react-test-renderer": "^18.2.0",
     "rollup": "^0.59.3",
     "rollup-plugin-babel": "^3.0.3",
     "rollup-plugin-commonjs": "^8.2.1",

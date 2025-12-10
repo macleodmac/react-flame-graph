@@ -89,7 +89,7 @@ function verifyPackageTree() {
             )} (${chalk.underline('not')} ${chalk.bold(
               'package.json'
             )}!) and/or ${chalk.bold(
-              'yarn.lock'
+              'pnpm-lock.yaml'
             )} in your project folder.\n\n` +
             `  ${chalk.cyan('2.')} Delete ${chalk.bold(
               'node_modules'
@@ -102,18 +102,9 @@ function verifyPackageTree() {
               'package.json'
             )} file in your project folder.\n\n` +
             `  ${chalk.cyan('4.')} Run ${chalk.bold(
-              'npm install'
-            )} or ${chalk.bold(
-              'yarn'
-            )}, depending on the package manager you use.\n\n` +
-            `In most cases, this should be enough to fix the problem.\n` +
-            `If this has not helped, there are a few other things you can try:\n\n` +
-            `  ${chalk.cyan('5.')} If you used ${chalk.bold(
-              'npm'
-            )}, install ${chalk.bold(
-              'yarn'
-            )} (http://yarnpkg.com/) and repeat the above steps with it instead.\n` +
-            `     This may help because npm has known issues with package hoisting which may get resolved in future versions.\n\n` +
+              'pnpm install'
+            )} to reinstall dependencies.\n\n` +
+            `In most cases, this should be enough to fix the problem.\n\n` +
             `  ${chalk.cyan('6.')} Check if ${chalk.bold(
               maybeDep
             )} is outside your project directory.\n` +

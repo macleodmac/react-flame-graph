@@ -8,7 +8,7 @@ import url from 'rollup-plugin-url';
 import pkg from './package.json';
 
 export default {
-  input: 'src/index.js',
+  input: 'src/index.ts',
   output: [
     {
       file: pkg.main,
@@ -28,7 +28,9 @@ export default {
     babel({
       exclude: 'node_modules/**',
     }),
-    resolve(),
+    resolve({
+      extensions: ['.js', '.jsx', '.ts', '.tsx'],
+    }),
     commonjs(),
   ],
 };

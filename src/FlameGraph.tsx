@@ -51,7 +51,7 @@ export default class FlameGraph extends PureComponent<Props, State> {
         handleMouseLeave,
         handleMouseMove,
         scale: value => (value / focusedNode.width) * width,
-      } as ItemData)
+      }: ItemData)
   );
 
   focusNode = (uid: any) => {

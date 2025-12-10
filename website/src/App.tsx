@@ -1,12 +1,12 @@
 import React, { Fragment } from 'react';
-import AutoSizedFlameGraph from './AutoSizedFlameGraph.js';
-import ChartDataLoader from './ChartDataLoader.js';
-import CodeBlock from './CodeBlock.js';
+import AutoSizedFlameGraph from './AutoSizedFlameGraph';
+import ChartDataLoader from './ChartDataLoader';
+import CodeBlock from './CodeBlock';
 
-import EXAMPLE_CODE from './code/example-code.js';
-import EXAMPLE_DATA from './code/example-data.js';
-import EXAMPLE_INSTALLATION from './code/example-installation.js';
-import EXAMPLE_TOOLTIP_CODE from './code/example-tooltip-code.js';
+import EXAMPLE_CODE from './code/example-code.js?raw';
+import EXAMPLE_DATA from './code/example-data.js?raw';
+import EXAMPLE_INSTALLATION from './code/example-installation.js?raw';
+import EXAMPLE_TOOLTIP_CODE from './code/example-tooltip-code.js?raw';
 
 const simpleData = {
   name: 'foo',

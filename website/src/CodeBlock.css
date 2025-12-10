@@ -1,7 +1,14 @@
-.CodeMirror {
-  height: auto;
+.CodeBlock {
+  margin: 1em 0;
 }
 
-.CodeMirror-scroll {
+.CodeBlock .CodeMirror {
   height: auto;
+  font-size: 14px;
+}
+
+.CodeBlock .CodeMirror-scroll {
+  height: auto;
+  min-height: 0;
+  max-height: none;
 }

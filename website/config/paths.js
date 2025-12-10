@@ -1,7 +1,16 @@
 const path = require('path');
 const fs = require('fs');
 const url = require('url');
-const findMonorepo = require('react-dev-utils/workspaceUtils').findMonorepo;
+// Simple monorepo detection for pnpm workspaces
+const findMonorepo = (appDirectory) => {
+  const pnpmWorkspacePath = path.join(appDirectory, '..', 'pnpm-workspace.yaml');
+  const hasWorkspace = fs.existsSync(pnpmWorkspacePath);
+  return {
+    isAppIncluded: hasWorkspace,
+    pkgs: [],
+    isPnpmWs: true,
+  };
+};
 
 // Make sure any symlinks in the project folder are resolved:
 // https://github.com/facebook/create-react-app/issues/637
@@ -44,7 +53,7 @@ module.exports = {
   appBuild: resolveApp('build'),
   appPublic: resolveApp('public'),
   appHtml: resolveApp('public/index.html'),
-  appIndexJs: resolveApp('src/index.js'),
+  appIndexJs: resolveApp('src/index.tsx'),
   appPackageJson: resolveApp('package.json'),
   appSrc: resolveApp('src'),
   testsSetup: resolveApp('src/setupTests.js'),
@@ -57,16 +66,16 @@ let checkForMonorepo = true;
 
 module.exports.srcPaths = [module.exports.appSrc];
 
-module.exports.useYarn = fs.existsSync(
-  path.join(module.exports.appPath, 'yarn.lock')
+module.exports.usePnpm = fs.existsSync(
+  path.join(module.exports.appPath, 'pnpm-lock.yaml')
 );
 
 if (checkForMonorepo) {
-  // if app is in a monorepo (lerna or yarn workspace), treat other packages in
+  // if app is in a monorepo (pnpm workspace), treat other packages in
   // the monorepo as if they are app source
   const mono = findMonorepo(appDirectory);
   if (mono.isAppIncluded) {
     Array.prototype.push.apply(module.exports.srcPaths, mono.pkgs);
   }
-  module.exports.useYarn = module.exports.useYarn || mono.isYarnWs;
+  module.exports.usePnpm = module.exports.usePnpm || mono.isPnpmWs;
 }

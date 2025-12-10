@@ -29,7 +29,7 @@
 
 ##### 1.0.1
 
-- Improverd `package.json` description and keywords.
+- Improved `package.json` description and keywords.
 
 # 1.0.0
 
