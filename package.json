@@ -48,7 +48,8 @@
     "prepare": "pnpm run build",
     "website:build": "cd website && pnpm build",
     "website:deploy": "cd website && pnpm deploy",
-    "website:run": "cd website && pnpm dev"
+    "website:run": "cd website && pnpm dev",
+    "website:dev": "concurrently \"pnpm run start\" \"cd website && pnpm dev\" --names \"rollup,vite\" --prefix-colors \"blue,green\""
   },
   "lint-staged": {
     "{website,src}/**/*.{js,json,css}": [
@@ -73,6 +74,7 @@
     "babel-preset-env": "^1.6.0",
     "babel-preset-react": "^6.24.1",
     "babel-preset-stage-0": "^6.24.1",
+    "concurrently": "^9.2.1",
     "cross-env": "^5.1.4",
     "del-cli": "^1.1.0",
     "eslint": "^4.19.1",
