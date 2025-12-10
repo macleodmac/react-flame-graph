@@ -1,4 +1,4 @@
-import React, { Fragment } from 'react';
+import { Fragment } from 'react';
 import AutoSizedFlameGraph from './AutoSizedFlameGraph';
 import ChartDataLoader from './ChartDataLoader';
 import CodeBlock from './CodeBlock';
@@ -54,7 +54,7 @@ export default function App() {
       <p>
         First, define the data. Flame graphs are just a tree of "nodes". Each
         node must have a <code>name</code> (string) and a <code>value</code>{' '}
-        (number). Descendents should be nested within a <code>children</code>{' '}
+        (number). Descendants should be nested within a <code>children</code>{' '}
         array.
       </p>
       <p>

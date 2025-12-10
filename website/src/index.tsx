@@ -1,4 +1,3 @@
-import React from 'react';
 import { createRoot } from 'react-dom/client';
 
 // Polyfill for global (needed for react-codemirror2)

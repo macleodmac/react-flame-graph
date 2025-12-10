@@ -1,37 +1,27 @@
-import React, { Component } from 'react';
+import { useEffect, useState } from 'react';
 import AutoSizedFlameGraph from './AutoSizedFlameGraph';
 
 import styles from './ChartDataLoader.module.css';
 
 type Props = {
-  height: number,
-  url: string,
-};;
+  height: number;
+  url: string;
+};
 
-type State = {
-  data: null,
-};;
+export default function ChartDataLoader({ height, url }: Props) {
+  const [data, setData] = useState<any>(null);
 
-export default class ChartDataLoader extends Component<Props, State> {
-  state: State = {
-    data: null,
-  };
-
-  componentDidMount() {
-    fetch(this.props.url)
+  useEffect(() => {
+    fetch(url)
       .then(response => response.json())
       .then(data => {
-        this.setState({ data });
+        setData(data);
       });
+  }, [url]);
+
+  if (data === null) {
+    return <p className={styles.loading}>Loading chart data...</p>;
   }
 
-  render() {
-    const { data } = this.state;
-
-    if (data === null) {
-      return <p className={styles.loading}>Loading chart data...</p>;
-    } else {
-      return <AutoSizedFlameGraph data={data} height={this.props.height} />;
-    }
-  }
+  return <AutoSizedFlameGraph data={data} height={height} />;
 }

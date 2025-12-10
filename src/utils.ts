@@ -5,13 +5,13 @@ import { backgroundColorGradient, colorGradient } from './constants';
 const backgroundColorGradientLength = backgroundColorGradient.length;
 const colorGradientLength = colorGradient.length;
 
-function getNodeBackgroundColor(value, maxValue) {
+function getNodeBackgroundColor(value: number, maxValue: number): string {
   return backgroundColorGradient[
     Math.round((value / maxValue) * (backgroundColorGradientLength - 1))
   ];
 }
 
-function getNodeColor(value, maxValue) {
+function getNodeColor(value: number, maxValue: number): string {
   return colorGradient[
     Math.round((value / maxValue) * (colorGradientLength - 1))
   ];
@@ -22,23 +22,16 @@ export function transformChartData(rawData: RawData): ChartData {
 
   const maxValue = rawData.value;
 
-  const nodes = {};
-  const levels = [];
+  const nodes: { [uid: string]: ChartNode } = {};
+  const levels: Array<Array<string>> = [];
 
   function convertNode(
     sourceNode: RawData,
     depth: number,
     leftOffset: number
   ): ChartNode {
-    const {
-      backgroundColor,
-      children,
-      color,
-      id,
-      name,
-      tooltip,
-      value,
-    } = sourceNode;
+    const { backgroundColor, children, color, id, name, tooltip, value } =
+      sourceNode;
 
     const uidOrCounter = id || `_${uidCounter}`;
 
@@ -66,7 +59,7 @@ export function transformChartData(rawData: RawData): ChartData {
 
     // Process node children.
     if (Array.isArray(children)) {
-      children.forEach(sourceChildNode => {
+      children.forEach((sourceChildNode) => {
         const targetChildNode = convertNode(
           sourceChildNode,
           depth + 1,

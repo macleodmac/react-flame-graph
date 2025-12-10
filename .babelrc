@@ -1,13 +1,13 @@
 {
   "presets": [
-    ["env", {
-      "modules": false
-    }],
+    [
+      "env",
+      {
+        "modules": false
+      }
+    ],
     "stage-0",
     "react"
   ],
-  "plugins": [
-    "external-helpers",
-    "transform-flow-strip-types"
-  ]
+  "plugins": ["external-helpers", "transform-flow-strip-types"]
 }
