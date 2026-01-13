@@ -1,0 +1,307 @@
+{
+  "name": "Application Start",
+  "value": 1000,
+  "children": [
+    {
+      "name": "Bootstrap",
+      "value": 150,
+      "children": [
+        {
+          "name": "Load Configuration",
+          "value": 50,
+          "tooltip": "Loading application config from environment"
+        },
+        {
+          "name": "Initialize Middleware",
+          "value": 80,
+          "children": [
+            {
+              "name": "Auth Middleware",
+              "value": 30,
+              "backgroundColor": "#3b82f6",
+              "color": "#fff"
+            },
+            {
+              "name": "Logging Middleware",
+              "value": 25
+            },
+            {
+              "name": "CORS Middleware",
+              "value": 15
+            }
+          ]
+        },
+        {
+          "name": "Database Connection",
+          "value": 20,
+          "backgroundColor": "#10b981",
+          "color": "#fff"
+        }
+      ]
+    },
+    {
+      "name": "API Request Handler",
+      "value": 520,
+      "children": [
+        {
+          "name": "Route Resolution",
+          "value": 45,
+          "children": [
+            {
+              "name": "Parse URL",
+              "value": 20
+            },
+            {
+              "name": "Match Route Pattern",
+              "value": 25
+            }
+          ]
+        },
+        {
+          "name": "Authentication",
+          "value": 85,
+          "backgroundColor": "#f59e0b",
+          "color": "#000",
+          "children": [
+            {
+              "name": "Verify JWT Token",
+              "value": 45
+            },
+            {
+              "name": "Load User Session",
+              "value": 40,
+              "children": [
+                {
+                  "name": "Database Query",
+                  "value": 35,
+                  "backgroundColor": "#10b981",
+                  "color": "#fff"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Business Logic",
+          "value": 280,
+          "children": [
+            {
+              "name": "Fetch User Data",
+              "value": 120,
+              "children": [
+                {
+                  "name": "Database Query - Users",
+                  "value": 80,
+                  "backgroundColor": "#10b981",
+                  "color": "#fff",
+                  "children": [
+                    {
+                      "name": "Query Planning",
+                      "value": 15
+                    },
+                    {
+                      "name": "Query Execution",
+                      "value": 50
+                    },
+                    {
+                      "name": "Result Mapping",
+                      "value": 15
+                    }
+                  ]
+                },
+                {
+                  "name": "Cache Check",
+                  "value": 20,
+                  "backgroundColor": "#8b5cf6",
+                  "color": "#fff"
+                },
+                {
+                  "name": "Data Transformation",
+                  "value": 20
+                }
+              ]
+            },
+            {
+              "name": "Process Business Rules",
+              "value": 95,
+              "children": [
+                {
+                  "name": "Validate Input",
+                  "value": 30
+                },
+                {
+                  "name": "Apply Permissions",
+                  "value": 40
+                },
+                {
+                  "name": "Calculate Derived Fields",
+                  "value": 25
+                }
+              ]
+            },
+            {
+              "name": "Aggregate Related Data",
+              "value": 65,
+              "children": [
+                {
+                  "name": "Fetch Related Records",
+                  "value": 50,
+                  "backgroundColor": "#10b981",
+                  "color": "#fff"
+                },
+                {
+                  "name": "Merge Results",
+                  "value": 15
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Response Serialization",
+          "value": 110,
+          "children": [
+            {
+              "name": "Transform to DTO",
+              "value": 50,
+              "children": [
+                {
+                  "name": "Map Fields",
+                  "value": 35
+                },
+                {
+                  "name": "Format Dates",
+                  "value": 15
+                }
+              ]
+            },
+            {
+              "name": "JSON Encode",
+              "value": 40
+            },
+            {
+              "name": "Compression (gzip)",
+              "value": 20,
+              "backgroundColor": "#ec4899",
+              "color": "#fff"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Background Jobs",
+      "value": 220,
+      "children": [
+        {
+          "name": "Email Queue Processor",
+          "value": 80,
+          "backgroundColor": "#ef4444",
+          "color": "#fff",
+          "children": [
+            {
+              "name": "Fetch Pending Emails",
+              "value": 25
+            },
+            {
+              "name": "Send Email",
+              "value": 45,
+              "children": [
+                {
+                  "name": "SMTP Connection",
+                  "value": 15
+                },
+                {
+                  "name": "Template Rendering",
+                  "value": 20
+                },
+                {
+                  "name": "Transmission",
+                  "value": 10
+                }
+              ]
+            },
+            {
+              "name": "Update Status",
+              "value": 10
+            }
+          ]
+        },
+        {
+          "name": "Cache Warming",
+          "value": 90,
+          "backgroundColor": "#8b5cf6",
+          "color": "#fff",
+          "children": [
+            {
+              "name": "Identify Stale Entries",
+              "value": 20
+            },
+            {
+              "name": "Refresh Cache",
+              "value": 70,
+              "children": [
+                {
+                  "name": "Fetch Fresh Data",
+                  "value": 50,
+                  "backgroundColor": "#10b981",
+                  "color": "#fff"
+                },
+                {
+                  "name": "Write to Cache",
+                  "value": 20
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Analytics Processing",
+          "value": 50,
+          "backgroundColor": "#06b6d4",
+          "color": "#fff",
+          "children": [
+            {
+              "name": "Aggregate Metrics",
+              "value": 35
+            },
+            {
+              "name": "Store Results",
+              "value": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "WebSocket Connections",
+      "value": 110,
+      "backgroundColor": "#14b8a6",
+      "color": "#fff",
+      "children": [
+        {
+          "name": "Connection Management",
+          "value": 30
+        },
+        {
+          "name": "Message Broadcasting",
+          "value": 55,
+          "children": [
+            {
+              "name": "Serialize Messages",
+              "value": 20
+            },
+            {
+              "name": "Send to Clients",
+              "value": 35
+            }
+          ]
+        },
+        {
+          "name": "Heartbeat Checks",
+          "value": 25
+        }
+      ]
+    }
+  ]
+}

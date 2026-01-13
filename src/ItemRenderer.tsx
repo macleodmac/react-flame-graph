@@ -2,7 +2,7 @@ import type { ItemData } from './types';
 
 import React, { memo } from 'react';
 import LabeledRect from './LabeledRect';
-import { minWidthToDisplay, rowHeight } from './constants';
+import { minWidthToDisplay } from './constants';
 
 type Props = {
   data: ItemData;
@@ -21,6 +21,7 @@ function ItemRenderer({ data: itemData, index, style }: Props) {
     handleMouseEnter,
     handleMouseLeave,
     handleMouseMove,
+    itemHeight,
     scale,
   } = itemData;
 
@@ -58,7 +59,7 @@ function ItemRenderer({ data: itemData, index, style }: Props) {
         backgroundColor={node.backgroundColor}
         color={node.color}
         disableDefaultTooltips={disableDefaultTooltips}
-        height={rowHeight}
+        height={itemHeight}
         isDimmed={index < focusedNode.depth}
         key={uid}
         label={node.name}

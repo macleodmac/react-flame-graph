@@ -67,7 +67,6 @@ const LabeledRect = ({
       {disableDefaultTooltips ? null : (
         <title>{tooltip != null ? tooltip : label}</title>
       )}
-      <rect width={rectWidth} height={rectHeight} fill="white" />
       <rect
         width={rectWidth}
         height={rectHeight}

@@ -7,6 +7,7 @@ import EXAMPLE_CODE from './code/example-code.js?raw';
 import EXAMPLE_DATA from './code/example-data.js?raw';
 import EXAMPLE_INSTALLATION from './code/example-installation.js?raw';
 import EXAMPLE_TOOLTIP_CODE from './code/example-tooltip-code.js?raw';
+import EXAMPLE_FULLPAGE from './code/example-fullpage.js?raw';
 
 const simpleData = {
   name: 'foo',
@@ -70,6 +71,21 @@ export default function App() {
       <CodeBlock value={EXAMPLE_CODE} />
       <p>The example data above will display the following flame graph:</p>
       <AutoSizedFlameGraph data={simpleData} height={105} disableScroll />
+      <h2>Custom span height</h2>
+      <p>
+        You can customize the height of each row/span in the flame graph by
+        passing the <code>itemHeight</code> prop. The default height is 20px.
+        This is useful for adjusting the visual density of the graph.
+      </p>
+      <CodeBlock
+        value={`<FlameGraph
+  data={data}
+  height={600}
+  width={800}
+  itemHeight={30}  // Custom height in pixels
+  onChange={handleChange}
+/>`}
+      />
       <h2>Custom tooltips</h2>
       <p>
         Custom tooltips can be implemented by passing <code>onMouseOver</code>,{' '}
@@ -88,6 +104,35 @@ export default function App() {
         disableScroll
         enableTooltips={true}
       />
+      <h2>Full Page Example</h2>
+      <p>
+        For a production application, you might want a full-page profiling
+        viewer with controls, search, and detailed node information. Here's how
+        you can build one using <code>react-virtualized-auto-sizer</code> to
+        make the chart fill the available space.
+      </p>
+      <CodeBlock value={EXAMPLE_FULLPAGE} />
+      <p>
+        Click below to see a live full-page example with realistic profiling
+        data, including an interactive span height control:
+      </p>
+      <p>
+        <a
+          href="/full-page-example.html"
+          target="_blank"
+          style={{
+            display: 'inline-block',
+            padding: '12px 24px',
+            backgroundColor: '#3b82f6',
+            color: '#fff',
+            textDecoration: 'none',
+            borderRadius: '6px',
+            fontWeight: '500',
+          }}
+        >
+          Open Full Page Example →
+        </a>
+      </p>
     </Fragment>
   );
 }

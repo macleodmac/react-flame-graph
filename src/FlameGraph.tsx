@@ -43,6 +43,7 @@ type Props = {
   data: ChartData;
   disableDefaultTooltips?: boolean;
   height: number;
+  itemHeight?: number;
   onChange?: (chartNode: ChartNode, uid: any) => void;
   onMouseMove?: (event: MouseEvent, node: RawData) => void;
   onMouseOut?: (event: MouseEvent, node: RawData) => void;
@@ -64,6 +65,7 @@ const getItemData = (
   handleMouseEnter: (event: MouseEvent, node: RawData) => void,
   handleMouseLeave: (event: MouseEvent, node: RawData) => void,
   handleMouseMove: (event: MouseEvent, node: RawData) => void,
+  itemHeight: number,
   width: number
 ): ItemData => ({
   data,
@@ -73,6 +75,7 @@ const getItemData = (
   handleMouseEnter,
   handleMouseLeave,
   handleMouseMove,
+  itemHeight,
   scale: (value) => (value / focusedNode.width) * width,
 });
 
@@ -81,6 +84,7 @@ const FlameGraph = forwardRef<FlameGraphHandle, Props>(function FlameGraph(
     data,
     disableDefaultTooltips,
     height,
+    itemHeight = rowHeight,
     onChange,
     onMouseMove,
     onMouseOut,
@@ -148,6 +152,7 @@ const FlameGraph = forwardRef<FlameGraphHandle, Props>(function FlameGraph(
     handleMouseEnter,
     handleMouseLeave,
     handleMouseMoveCallback,
+    itemHeight,
     width
   );
 
@@ -166,7 +171,7 @@ const FlameGraph = forwardRef<FlameGraphHandle, Props>(function FlameGraph(
       innerElementType={ScrollableSVG}
       itemCount={data.height}
       itemData={itemData}
-      itemSize={rowHeight}
+      itemSize={itemHeight}
       width={width}
     >
       {ItemRenderer}

@@ -37,5 +37,6 @@ export type ItemData = {
   handleMouseEnter: (event: MouseEvent, node: RawData) => void;
   handleMouseLeave: (event: MouseEvent, node: RawData) => void;
   handleMouseMove: (event: MouseEvent, node: RawData) => void;
+  itemHeight: number;
   scale: (value: number) => number;
 };
